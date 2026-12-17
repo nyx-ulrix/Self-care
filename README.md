@@ -12,13 +12,17 @@ Built in Unity 2020.3 (C#) as a team game-jam style project in 2022.
 > stat-balance design, tutorial/onboarding UX, WebGL build automation (batchmode editor script).
 
 <p>
+  <img src="docs/media/screenshot-actions.webp" width="260" alt="Main screen: meters, the character in the park, and the Actions tab">
   <img src="docs/media/art-welcome.png" width="260" alt="Welcome screen of the in-game tutorial">
   <img src="docs/media/art-shop-tutorial.png" width="260" alt="Shop tab tutorial card">
   <img src="docs/media/art-character-moods.png" height="260" alt="Character sprite sheet: colour changes with mood">
 </p>
 
-*Game art from the project. In-game screenshots and a play-through video will land in
-`docs/media/` once the WebGL build is made (see [Status](#status)).*
+*Main screen (from 2022) plus game art. New screenshots of every tab and a play-through video
+will land in `docs/media/` once the WebGL build is made (see [Status](#status)).*
+
+The game is portrait (phone-shaped): meters and money at the top, the character's room in the
+middle, the four tabs and their buttons at the bottom.
 
 ## Features
 
