@@ -5,7 +5,7 @@ A 2D pixel-art life-sim about mental health. You look after a character by balan
 when you are well enough to earn money, buy items that make life better, and reach full
 happiness and motivation with no fatigue to win. Let both bars hit zero and the game is over.
 
-Built in Unity 2020.3 (C#) as a team game-jam style project in 2022.
+Built in Unity 2020.3 (C#) as a polytechnic team project in 2022.
 
 > **Skills demonstrated:** C#, Unity 2020.3 (uGUI, Animator state machines, 2D sprite
 > animation, PlayerPrefs persistence, UnityEvents wired in the Inspector), game-economy and
