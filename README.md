@@ -1,2 +1,126 @@
-# Self-care
- 
+# Self-Care
+
+A 2D pixel-art life-sim about mental health. You look after a character by balancing
+**Happiness**, **Motivation** and **Fatigue**: pick daily routines and activities, take jobs
+when you are well enough to earn money, buy items that make life better, and reach full
+happiness and motivation with no fatigue to win. Let both bars hit zero and the game is over.
+
+Built in Unity 2020.3 (C#) as a team game-jam style project in 2022.
+
+> **Skills demonstrated:** C#, Unity 2020.3 (uGUI, Animator state machines, 2D sprite
+> animation, PlayerPrefs persistence, UnityEvents wired in the Inspector), game-economy and
+> stat-balance design, tutorial/onboarding UX, WebGL build automation (batchmode editor script).
+
+<p>
+  <img src="docs/media/art-welcome.png" width="260" alt="Welcome screen of the in-game tutorial">
+  <img src="docs/media/art-shop-tutorial.png" width="260" alt="Shop tab tutorial card">
+  <img src="docs/media/art-character-moods.png" height="260" alt="Character sprite sheet: colour changes with mood">
+</p>
+
+*Game art from the project. In-game screenshots and a play-through video will land in
+`docs/media/` once the WebGL build is made (see [Status](#status)).*
+
+## Features
+
+- **Three linked stats** shown as meter bars: Happiness and Motivation (0–100, start at 25)
+  and Fatigue (0–100, starts at 0). Values persist between sessions.
+- **Mood-driven character:** an Animator reads Happiness and Motivation every physics tick
+  and swaps the character's colour/expression (blue → cyan → green → yellow).
+- **Four tabs** from the bottom menu:
+  - **Routines** – Sleep, Eat, Wash Up, Study: restore fatigue or raise the stat
+    *multipliers* for future gains. Routines share a 2-second cooldown.
+  - **Actions** – Exercise, Dancing, Swimming, Walk in the park, plus Cycle and Play Computer
+    once you own the bike / PC. Each plays a 5-second animation; high fatigue turns gains
+    into penalties.
+  - **Quests** – Ad hoc job ($20) and Part-time job ($50), gated on minimum happiness and
+    motivation and maximum fatigue; plus the **Win** check.
+  - **Shop** – Hat ($30), Bicycle ($150), Gaming PC ($300): one-off purchases that appear in
+    the room, give happiness, and unlock new actions.
+- **Five-step tutorial** with arrows pointing at each tab, a pause menu, a reset-progress
+  button and win / lose screens.
+- **Keyboard:** Esc closes the topmost popup (notification → pause menu → menu panel).
+
+## Architecture
+
+```mermaid
+flowchart LR
+    subgraph UI["uGUI Canvas (main.unity)"]
+        Tabs["Tab buttons<br/>ActionType.PanelSelect"]
+        Routines["Routines panel"]
+        ActionsP["Actions panel<br/>actionOpen.UpdateButtons"]
+        QuestsP["Quests panel"]
+        ShopP["Shop panel"]
+        Bars["Meter sliders<br/>Happiness / Motivation / Fatigue"]
+        Popups["Notifications, Pause, Win/Lose<br/>UIClose / pause / MenuUI"]
+    end
+    Tabs --> Routines & ActionsP & QuestsP & ShopP
+    Routines -- "OnClick UnityEvents" --> Act["Actions.cs<br/>ModifyX, multipliers, FatigueDemerit, Lose"]
+    ActionsP -- "OnClick" --> Act
+    QuestsP --> Q["Quests.cs<br/>Quest(pay), Win()"]
+    ShopP --> S["shopManager.cs<br/>Buy(price)"]
+    Q --> Act
+    S --> Act
+    Act --> PP[("PlayerPrefs<br/>Happiness, Motivation, Fatigue,<br/>money, multipliers, owned items")]
+    Q --> PP
+    S --> PP
+    PP --> Bars
+    PP --> Char["CharacterAppearance.cs<br/>Animator params"]
+    PP --> Room["itemHolder.cs<br/>shows owned items"]
+    Restart["Restart.NewGame"] --> PP
+```
+
+All game state lives in `PlayerPrefs` (browser IndexedDB on WebGL). Buttons are wired to
+script methods through Inspector `OnClick` events, so the balance numbers (how much each
+action gives or costs) live in the scene, not the code. Full detail:
+[docs/architecture.md](docs/architecture.md).
+
+## Tech stack
+
+| Area | Used |
+|------|------|
+| Engine | Unity 2020.3.26f1 (LTS), 2D template |
+| Language | C# (.NET Standard 2.0 / Mono, IL2CPP for WebGL) |
+| UI | uGUI + TextMesh Pro, custom pixel font (upheavtt) |
+| Animation | Animator controller with float parameters, sprite-sheet clips |
+| Persistence | `PlayerPrefs` |
+| Target | WebGL (Gzip, decompression fallback); Windows standalone also works |
+
+## Run it
+
+| You want to… | Do this |
+|---|---|
+| Play in the browser | Live demo link: *pending deploy* (served from `deploy/webgl` by the deployer). |
+| Open in the editor | Unity Hub → Add → `Self-Care/` → open with **2020.3.26f1** → open `Assets/Scenes/main.unity` → Play. |
+| Build WebGL | `Unity.exe -batchmode -quit -projectPath Self-Care -executeMethod WebGLBuild.Build -logFile -` |
+
+Step-by-step guides: [docs/guide.md](docs/guide.md). Problems: [docs/troubleshooting.md](docs/troubleshooting.md).
+
+## Documentation
+
+- [docs/guide.md](docs/guide.md) – how to play, set up the editor, build and serve WebGL, tweak balance
+- [docs/architecture.md](docs/architecture.md) – script reference, PlayerPrefs keys, balance tables
+- [docs/troubleshooting.md](docs/troubleshooting.md) – FAQ and fixes
+- [deploy/deployer.json](deploy/deployer.json) – manifest for the self-hosted deployer
+
+## Status
+
+- Code fixes from the 2026 refresh: stat multipliers now scale the *gain* and clamp to 0–100,
+  a fresh browser starts a new game instead of an instant game over, the cooldown script no
+  longer adds a click listener every frame, the missing `Actions.Lose()` used by the shop
+  buttons exists again, Esc closes popups.
+- The WebGL build, screenshots and video need a Unity 2020.3.26f1 install with an activated
+  (free) Unity Personal licence; the build script is ready in `Self-Care/Assets/Editor/WebGLBuild.cs`.
+
+## Repository layout
+
+```
+Self-Care/                 Unity project (open this folder in Unity Hub)
+  Assets/Scenes/main.unity the game (only scene in the build)
+  Assets/Scripts/          21 gameplay scripts
+  Assets/Editor/           WebGLBuild batchmode build script
+  Assets/Sprites/          character + activity sprite sheets, animations
+  Assets/MenuUI_Assets/    tab buttons, tutorial cards, win/lose screens
+  Assets/BGM/              background music
+deploy/                    deployer.json (+ webgl/ build output)
+docs/                      guides, reference, media
+```

@@ -139,8 +139,9 @@ public class Actions : MonoBehaviour
     {
         if ((PlayerPrefs.GetFloat("Fatigue")) > fatigueMin)
         {
-            ModifyHappiness(-FatigueDemeritHappy);
-            ModifyMotivation(-FatigueDemeritMotive);
+            // Unscaled by the shop multipliers (as before), just clamped.
+            HappyBar.SetHappy(AddStat("Happiness", -FatigueDemeritHappy, 1));
+            MotiveBar.SetMotivation(AddStat("Motivation", -FatigueDemeritMotive, 1));
         }
     }
 }
