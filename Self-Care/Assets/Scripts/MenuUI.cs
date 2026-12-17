@@ -2,6 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
+[DefaultExecutionOrder(10)]
 public class MenuUI : MonoBehaviour
 {
     public GameObject Panel;
@@ -9,6 +10,11 @@ public class MenuUI : MonoBehaviour
     public GameObject CloseButton;
 
     private bool isShowing;
+
+    void Update()
+    {
+        if (Panel.activeInHierarchy && UIClose.TakeEsc()) ClosePanel();
+    }
 
     public void OpenPanel()
     {

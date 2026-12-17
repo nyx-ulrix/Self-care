@@ -16,6 +16,23 @@ public class Actions : MonoBehaviour
     public GameObject AnimAction; // initialize game object to be editable from inspector (not necessarily important to fill in)
     public GameObject Character; // initialize original character into inspector
 
+    // Runs before the first scene loads, whether or not any Actions object is active yet.
+    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
+    static void InitFirstRun()
+    {
+        // First visit (fresh browser / PlayerPrefs): start a new game instead of an instant game over
+        // with 0 happiness, 0 motivation and 0x multipliers.
+        if (!PlayerPrefs.HasKey("HappyMultiplier"))
+        {
+            PlayerPrefs.SetFloat("Happiness", 25);
+            PlayerPrefs.SetFloat("Motivation", 25);
+            PlayerPrefs.SetFloat("Fatigue", 0);
+            PlayerPrefs.SetFloat("money", 0);
+            PlayerPrefs.SetFloat("HappyMultiplier", 1);
+            PlayerPrefs.SetFloat("MotiveMultiplier", 1);
+        }
+    }
+
     void Start()
     {
         AnimAction.SetActive(false); // animation should not start, hence false
@@ -23,6 +40,12 @@ public class Actions : MonoBehaviour
     }
 
     private void Update()
+    {
+        Lose();
+    }
+
+    // Called every frame and by some action buttons in the scene (they referenced a Lose() that no longer existed).
+    public void Lose()
     {
         if ((PlayerPrefs.GetFloat("Happiness")) <= 0 && (PlayerPrefs.GetFloat("Motivation")) <= 0)
         {
@@ -46,123 +69,34 @@ public class Actions : MonoBehaviour
         Character.SetActive(true);
     }
 
+    // Adds delta (gains scaled by the multiplier bought in the shop) to a stat and clamps it to 0..100.
+    // The old code multiplied the whole stat by the multiplier and clamped before multiplying,
+    // so with a 2x multiplier the bar doubled on every action and could pass 100.
+    float AddStat(string key, float delta, float multiplier)
+    {
+        if (delta > 0) delta *= multiplier;
+        float value = Mathf.Clamp(PlayerPrefs.GetFloat(key) + delta, 0, 100);
+        PlayerPrefs.SetFloat(key, value);
+        return value;
+    }
+
     //adds happiness points based on what is put in the inspector
     public void ModifyHappiness(float happiness)
     {
-        // Checks if its adding happiness 
-        if ((happiness > 0) == true)                                                
-        {
-            //the if else statement is used to make sure that the value  does not go past 100
-            if (PlayerPrefs.GetFloat("Happiness") + happiness <= 100)
-            {
-                PlayerPrefs.SetFloat("Happiness", ((PlayerPrefs.GetFloat("Happiness") + happiness) * PlayerPrefs.GetFloat("HappyMultiplier")));
-                HappyBar.SetHappy(PlayerPrefs.GetFloat("Happiness"));
-            }
-
-            else if (PlayerPrefs.GetFloat("Happiness") + happiness > 100)
-            {
-                PlayerPrefs.SetFloat("Happiness", 100);
-                HappyBar.SetHappy(PlayerPrefs.GetFloat("Happiness"));
-            }
-
-        }
-
-        //checks if happiness is being deducted
-        else if ((happiness < 0) == true)
-        {
-            if ((PlayerPrefs.GetFloat("Happiness") + happiness) >= 0)
-            {
-                PlayerPrefs.SetFloat("Happiness", (PlayerPrefs.GetFloat("Happiness") + happiness));
-                HappyBar.SetHappy(PlayerPrefs.GetFloat("Happiness"));
-            }
-            else if ((PlayerPrefs.GetFloat("Happiness") + happiness) < 0)
-            {
-                PlayerPrefs.SetFloat("Happiness", 0);
-                HappyBar.SetHappy(PlayerPrefs.GetFloat("Happiness"));
-            }
-
-        }
-
+        HappyBar.SetHappy(AddStat("Happiness", happiness, PlayerPrefs.GetFloat("HappyMultiplier", 1)));
     }
 
     //adds motivation points based on what is put in the inspector
     public void ModifyMotivation(float motivation)
     {
-        //checks if the motivation is being added
-        if ((motivation > 0) == true)
-        {
-            //if else statement used to limit the motivation so that it doesnt go past 100
-            if (PlayerPrefs.GetFloat("Motivation") + motivation <= 100)
-            {
-                PlayerPrefs.SetFloat("Motivation", ((PlayerPrefs.GetFloat("Motivation") + motivation) * PlayerPrefs.GetFloat("MotiveMultiplier")));
-                MotiveBar.SetMotivation(PlayerPrefs.GetFloat("Motivation"));
-            }
-
-            else if (PlayerPrefs.GetFloat("Motivation") + motivation > 100)
-            {
-                PlayerPrefs.SetFloat("Motivation", 100);
-                MotiveBar.SetMotivation(PlayerPrefs.GetFloat("Motivation"));
-            }
-
-        }
-
-        //checks if the motivation is being deducted
-        else if ((motivation < 0) == true)
-        {
-            //ensures that the motivation value does not go below 0
-            if ((PlayerPrefs.GetFloat("Motivation") + motivation) >= 0)
-            {
-                PlayerPrefs.SetFloat("Motivation", (PlayerPrefs.GetFloat("Motivation") + motivation));
-                MotiveBar.SetMotivation(PlayerPrefs.GetFloat("Motivation"));
-            }
-            else if ((PlayerPrefs.GetFloat("Motivation") + motivation) < 0)
-            {
-                PlayerPrefs.SetFloat("Motivation", 0);
-                MotiveBar.SetMotivation(PlayerPrefs.GetFloat("Motivation"));
-            }
-
-        }
-
+        MotiveBar.SetMotivation(AddStat("Motivation", motivation, PlayerPrefs.GetFloat("MotiveMultiplier", 1)));
     }
 
     public void ModifyFatigue(float fatigue)
     {
-        //checks if the fatigue is being added
-        if ((fatigue > 0) == true)
-        {
-            //if else statement used to limit the fatigue so that it doesnt go past 100
-            if (PlayerPrefs.GetFloat("Fatigue") + fatigue <= 100)
-            {
-                PlayerPrefs.SetFloat("Fatigue", ((PlayerPrefs.GetFloat("Fatigue") + fatigue)));
-                FatigueBar.SetFatigue(PlayerPrefs.GetFloat("Fatigue"));
-            }
-
-            else if (PlayerPrefs.GetFloat("Fatigue") + fatigue > 100)
-            {
-                PlayerPrefs.SetFloat("Fatigue", 100);
-                FatigueBar.SetFatigue(PlayerPrefs.GetFloat("Fatigue"));
-            }
-
-        }
-
-        //checks if the fatigue is being deducted
-        else if ((fatigue < 0) == true)
-        {
-            //ensures that the fatigue value does not go below 0
-            if ((PlayerPrefs.GetFloat("Fatigue") + fatigue) >= 0)
-            {
-                PlayerPrefs.SetFloat("Fatigue", (PlayerPrefs.GetFloat("Fatigue") + fatigue));
-                FatigueBar.SetFatigue(PlayerPrefs.GetFloat("Fatigue"));
-            }
-            else if ((PlayerPrefs.GetFloat("Fatigue") + fatigue) < 0)
-            {
-                PlayerPrefs.SetFloat("Fatigue", 0);
-                FatigueBar.SetFatigue(PlayerPrefs.GetFloat("Fatigue"));
-            }
-
-        }
-
+        FatigueBar.SetFatigue(AddStat("Fatigue", fatigue, 1));
     }
+
     //code to reset entire motivation value to 25 
     public void ResetMotivation(float motivation)
     {
@@ -203,14 +137,10 @@ public class Actions : MonoBehaviour
 
     public void FatigueDemerit(float fatigueMin)
     {
-        if((PlayerPrefs.GetFloat("Fatigue")) > fatigueMin)
+        if ((PlayerPrefs.GetFloat("Fatigue")) > fatigueMin)
         {
-            PlayerPrefs.SetFloat("Happiness", (PlayerPrefs.GetFloat("Happiness") - FatigueDemeritHappy));
-            HappyBar.SetHappy(PlayerPrefs.GetFloat("Happiness"));
-
-            PlayerPrefs.SetFloat("Motivation", (PlayerPrefs.GetFloat("Motivation") - FatigueDemeritMotive));
-            MotiveBar.SetMotivation(PlayerPrefs.GetFloat("Motivation"));
-
+            ModifyHappiness(-FatigueDemeritHappy);
+            ModifyMotivation(-FatigueDemeritMotive);
         }
     }
 }

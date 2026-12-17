@@ -16,24 +16,29 @@ public class coolDown : MonoBehaviour
         mainRoutine.interactable = true;
         sideRoutine1.interactable = true;
         sideRoutine2.interactable = true;
+        coolingDown = false;
     }
-    // Update is called once per frame
-    void Update()
+    bool coolingDown;
+    // Listener added once; the old Update() added a new listener and started a new coroutine every frame while the buttons were disabled.
+    void Start()
     {
         mainRoutine.onClick.AddListener(buttonClicked);
+    }
 
-        if(mainRoutine.interactable == false && sideRoutine1.interactable == false && sideRoutine2.interactable == false)
+    void Update()
+    {
+        if (!coolingDown && !mainRoutine.interactable && !sideRoutine1.interactable && !sideRoutine2.interactable)
         {
+            coolingDown = true;
             StartCoroutine(Delay());
         }
-        
     }
+
     void buttonClicked()
     {
         mainRoutine.interactable = false;
         sideRoutine1.interactable = false;
         sideRoutine2.interactable = false;
-      
     }
 
 }

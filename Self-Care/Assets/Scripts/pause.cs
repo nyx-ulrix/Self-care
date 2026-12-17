@@ -7,6 +7,11 @@ public class pause : MonoBehaviour
     public GameObject pausePopup;
 
 
+    void Update()
+    {
+        if (pausePopup.activeInHierarchy && UIClose.TakeEsc()) closeMenu();
+    }
+
     public void openMenu()
     {
         pausePopup.SetActive(true);
