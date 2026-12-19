@@ -5,7 +5,7 @@ A 2D pixel-art life-sim about mental health. You look after a character by balan
 when you are well enough to earn money, buy items that make life better, and reach full
 happiness and motivation with no fatigue to win. Let both bars hit zero and the game is over.
 
-Built in Unity 2020.3 (C#) as a polytechnic team project in 2022.
+Built in Unity 2020.3 (C#) as a polytechnic team project in 2022. **Play it: https://selfcare.liewjiaen.com**
 
 > **Skills demonstrated:** C#, Unity 2020.3 (uGUI, Animator state machines, 2D sprite
 > animation, PlayerPrefs persistence, UnityEvents wired in the Inspector), game-economy and
@@ -95,7 +95,7 @@ action gives or costs) live in the scene, not the code. Full detail:
 
 | You want to… | Do this |
 |---|---|
-| Play in the browser | Live demo: *link pending* (the deployer serves the committed build in `deploy/webgl`). Locally: `python -m http.server 8000 --directory deploy/webgl`, open http://localhost:8000. |
+| Play in the browser | **https://selfcare.liewjiaen.com** (desktop browsers). Locally: `python -m http.server 8000 --directory deploy/webgl`, open http://localhost:8000. |
 | Open in the editor | Unity Hub → Add → `Self-Care/` → open with **2020.3.26f1** → open `Assets/Scenes/main.unity` → Play. |
 | Build WebGL | `Unity.exe -batchmode -quit -projectPath Self-Care -executeMethod WebGLBuild.Build -logFile -` |
 
