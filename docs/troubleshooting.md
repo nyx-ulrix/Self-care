@@ -34,3 +34,8 @@ float arguments on the Study button to slow the game down.
 
 **No sound in the browser.**
 Browsers block audio until the first click on the page; click once.
+
+**I bought the hat / bike / PC but can't see it in the room.**
+Known issue in the original scene: the item sprites sit under the bottom tab panel. The purchase
+still counts (money is spent, happiness goes up, and the bike and PC unlock their actions). To fix
+it, move `Canvas/itemHolder/item1..3` up into the room area in the editor.

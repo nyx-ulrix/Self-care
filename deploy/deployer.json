@@ -3,7 +3,7 @@
   "type": "webgl",
   "build": "Unity 2020.3.26f1: Unity.exe -batchmode -quit -projectPath Self-Care -executeMethod WebGLBuild.Build (output: deploy/webgl, Gzip with decompression fallback)",
   "root": "deploy/webgl",
-  "build_committed": false,
+  "build_committed": true,
   "start": null,
   "port_env": "PORT",
   "health": "/index.html",

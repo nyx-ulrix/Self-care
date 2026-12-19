@@ -12,14 +12,16 @@ Built in Unity 2020.3 (C#) as a polytechnic team project in 2022.
 > stat-balance design, tutorial/onboarding UX, WebGL build automation (batchmode editor script).
 
 <p>
-  <img src="docs/media/screenshot-actions.webp" width="260" alt="Main screen: meters, the character in the park, and the Actions tab">
-  <img src="docs/media/art-welcome.png" width="260" alt="Welcome screen of the in-game tutorial">
-  <img src="docs/media/art-shop-tutorial.png" width="260" alt="Shop tab tutorial card">
-  <img src="docs/media/art-character-moods.png" height="260" alt="Character sprite sheet: colour changes with mood">
+  <img src="docs/media/gameplay.gif" width="230" alt="Play-through: dancing, eating, walking in the park">
+  <img src="docs/media/screenshot-tutorial.png" width="230" alt="Tutorial card pointing at the Actions tab">
+  <img src="docs/media/screenshot-quests.png" width="230" alt="Quests tab: part-time job, ad-hoc job, get married">
 </p>
 
-*Main screen (from 2022) plus game art. New screenshots of every tab and a play-through video
-will land in `docs/media/` once the WebGL build is made (see [Status](#status)).*
+| Actions | Routines | Shop | Job paid | Pause |
+|---|---|---|---|---|
+| ![Actions tab](docs/media/screenshot-actions.png) | ![Routines tab](docs/media/screenshot-routines.png) | ![Shop tab](docs/media/screenshot-shop.png) | ![Job notification](docs/media/screenshot-job.png) | ![Pause menu](docs/media/screenshot-pause.png) |
+
+Full play-through video (50 s, WebGL build in Chrome): [docs/media/gameplay.mp4](docs/media/gameplay.mp4).
 
 The game is portrait (phone-shaped): meters and money at the top, the character's room in the
 middle, the four tabs and their buttons at the bottom.
@@ -93,7 +95,7 @@ action gives or costs) live in the scene, not the code. Full detail:
 
 | You want to… | Do this |
 |---|---|
-| Play in the browser | Live demo link: *pending deploy* (served from `deploy/webgl` by the deployer). |
+| Play in the browser | Live demo: *link pending* (the deployer serves the committed build in `deploy/webgl`). Locally: `python -m http.server 8000 --directory deploy/webgl`, open http://localhost:8000. |
 | Open in the editor | Unity Hub → Add → `Self-Care/` → open with **2020.3.26f1** → open `Assets/Scenes/main.unity` → Play. |
 | Build WebGL | `Unity.exe -batchmode -quit -projectPath Self-Care -executeMethod WebGLBuild.Build -logFile -` |
 
@@ -108,12 +110,15 @@ Step-by-step guides: [docs/guide.md](docs/guide.md). Problems: [docs/troubleshoo
 
 ## Status
 
-- Code fixes from the 2026 refresh: stat multipliers now scale the *gain* and clamp to 0–100,
-  a fresh browser starts a new game instead of an instant game over, the cooldown script no
-  longer adds a click listener every frame, the missing `Actions.Lose()` used by the shop
-  buttons exists again, Esc closes popups.
-- The WebGL build, screenshots and video need a Unity 2020.3.26f1 install with an activated
-  (free) Unity Personal licence; the build script is ready in `Self-Care/Assets/Editor/WebGLBuild.cs`.
+- The 2026 refresh fixed these bugs:
+  - Stat multipliers now scale the *gain* and clamp to 0–100.
+  - A fresh browser starts a new game instead of an instant game over.
+  - The cooldown script no longer adds a click listener every frame.
+  - The missing `Actions.Lose()` used by the shop buttons exists again.
+  - Esc closes popups.
+- A compressed WebGL build (about 7 MB) is committed in `deploy/webgl` and was played through in Chrome.
+- Known issue (from the original scene): bought items are placed under the bottom panel, so
+  they don't show in the room yet, though they still unlock Cycle and Play Computer.
 
 ## Repository layout
 
