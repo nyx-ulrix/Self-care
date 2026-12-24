@@ -1,5 +1,7 @@
 # Architecture and reference
 
+For how each system works step by step, see [implementation.md](implementation.md).
+
 Self-Care is a single-scene Unity game (`Assets/Scenes/main.unity`). There is no game
 manager object: every button calls small MonoBehaviour methods through Inspector `OnClick`
 UnityEvents, and all state is kept in `PlayerPrefs`, which every script reads directly.
@@ -56,30 +58,30 @@ IndexedDB, so each visitor has their own save.
 | `itemHolder.cs` | On start, shows the bought items in the room. | – |
 | `CharacterAppearance.cs` | Pushes Happiness/Motivation into the Animator. | – |
 | `Happiness.cs`, `Motivation.cs`, `Fatigue.cs` | Slider views. | `SetHappy`, `SetMotivation`, `SetFatigue` |
-| `coolDown.cs` | Clicking the main routine disables the three routine buttons for `cooldownTimeMain` (2 s). | – |
+| `coolDown.cs` | Clicking Sleep disables Sleep, Wash Up and Eat for `cooldownTimeMain` (2 s). | – |
 | `DisableButton.cs` / `InteractionCounter.cs` | Disable a button after N clicks; re-enable it after M clicks elsewhere. | `disableButton(int)`, `buttonClick(int)` |
-| `TutorialUI.cs` | Five-card tutorial with arrows. | `ProceedTutorial…_5()`, `EndTutorial()` |
-| `MenuUI.cs`, `pause.cs`, `UIClose.cs` | Menu panel, pause popup, notification close. Esc closes them, topmost first (`UIClose.TakeEsc`, ordered by `DefaultExecutionOrder`). | `OpenPanel/ClosePanel`, `openMenu/closeMenu`, `terminateself` |
+| `TutorialUI.cs` | Six tutorial cards with arrows. | `ProceedTutorial…_5()`, `EndTutorial()` |
+| `MenuUI.cs`, `pause.cs`, `UIClose.cs` | Menu panel, pause popup, notification close. Esc closes the notification, then the pause popup (`UIClose.TakeEsc`, ordered by `DefaultExecutionOrder`). The menu panel has the same code, but its `Panel` reference is empty in the scene, so Esc doesn't close it. | `OpenPanel/ClosePanel`, `openMenu/closeMenu`, `terminateself` |
 | `wallet.cs` | Shows the money label. | – |
 | `PauseMenu.cs`, `DebuffHandler.cs` | Unused (not in the scene). | – |
 | `Editor/WebGLBuild.cs` | Batchmode WebGL build. | `WebGLBuild.Build` |
 
 ## Balance (values set in the scene)
 
-Routines and actions (`+` raises, `−` lowers; "demerit ≥ N" means the fatigue penalty applies above N fatigue):
+Routines and actions (`+` raises, `−` lowers; "demerit > N" means the fatigue penalty applies above N fatigue; its size is in [implementation.md](implementation.md#the-fatigue-penalty)):
 
 | Button | Happiness | Motivation | Fatigue | Other |
 |--------|-----------|------------|---------|-------|
-| Sleep | – | +20 | −70 | demerit > 0 (applied before the rest) |
+| Sleep | – | +20 | −70 | starts the 2 s routine cooldown; its demerit call has no target, so it does nothing |
 | Eat | +5 | +10 | −20 | multipliers +0.05 |
-| Wash Up | +5 | +5 | −20 | multipliers +0.1, once per cycle |
-| Study | – | – | +40 | happy ×+5, motive ×+20; demerit > 50 |
+| Wash Up | +5 | +5 | −20 | multipliers +0.1, 1 use |
+| Study | – | – | +40 | happy ×+5, motive ×+20; demerit > 50, but its sign is reversed: it adds 60 to both |
 | Exercise | +20 | +5 | +20 | demerit > 60, 2 uses |
 | Dancing | +25 | +10 | +20 | demerit > 40 |
 | Swimming | +25 | +10 | +25 | demerit > 50, 1 use |
 | Walk in the park | +10 | +5 | +10 | demerit > 40, 2 uses |
-| Cycle (needs bicycle) | +35 | +10 | +15 | demerit > 35 |
-| Play Computer (needs PC) | +40 | −20 | +15 | demerit > 50 |
+| Cycle (needs bicycle) | +35 | +10 | +15 | demerit > 35; no animation |
+| Play Computer (needs PC) | +40 | −20 | +15 | demerit > 50; no animation |
 
 Quests: **Ad hoc job** pays $20 (needs H ≥ 30, M ≥ 30, F ≤ 40; costs −10 H, −10 M, +20 F).
 **Part-time job** pays $50 (needs H ≥ 40, M ≥ 50, F ≤ 60; same costs). **Win** needs H = 100, M = 100, F = 0.

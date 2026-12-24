@@ -22,15 +22,25 @@ On purpose: Unity regenerates it on first open. It is ignored in `.gitignore`.
 
 **A button does nothing / an action is greyed out.**
 Some actions are limited (Exercise and Walk twice, Swimming and Wash Up once) until you use
-other buttons; routines share a 2-second cooldown. *Cycle* and *Play Computer* only appear
+other buttons. *Exercise* and *Walk* re-enable each other, *Eat* re-enables *Swimming*, and *Dancing* re-enables
+*Wash Up*. *Sleep* also disables *Sleep*, *Eat* and *Wash Up* for 2 seconds. *Cycle* and *Play Computer* only appear
 after buying the bicycle / gaming PC.
 
 **Esc does nothing.**
-Esc only closes things: a notification, the pause menu, or the menu panel. It doesn't pause.
+Esc closes a notification or the pause menu. It doesn't pause, and it doesn't close the bottom menu
+panel; use the panel's own button for that.
 
 **My stats jump to 100 after Study.**
 Study raises the gain multipliers a lot (+5 / +20, from the original design). Lower those
 float arguments on the Study button to slow the game down.
+
+**Cycle or Play Computer shows no animation.**
+Their stats still change. The animation call on those two buttons is empty in the scene; see
+[limitations](implementation.md#limitations).
+
+**I can buy an item I already own.**
+The shop button is only disabled until the page reloads. Buying again costs money and gives the
+happiness again.
 
 **No sound in the browser.**
 Browsers block audio until the first click on the page; click once.

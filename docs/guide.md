@@ -2,12 +2,12 @@
 
 ## Tutorial: your first session
 
-1. Open the game. A five-card tutorial walks through the tabs; press **Let's go**, then
-   **Next** on each card (arrows point at Routines, Actions, Quests and Shop).
+1. Open the game. Six tutorial cards walk through the tabs; press **Let's go**, then
+   **Next** on each card (arrows point at Actions, Routines, Quests and Shop).
 2. You start at 25 Happiness, 25 Motivation and 0 Fatigue.
 3. **Raise your stats:** in **Actions**, try *Walk in the park* or *Dancing*. Each plays a
    5-second animation and fills the bars. Watch Fatigue: once it passes an activity's limit,
-   that activity drains happiness and motivation instead.
+   that activity also takes a penalty from happiness and motivation.
 4. **Rest:** in **Routines**, *Sleep* removes 70 fatigue and *Eat* / *Wash Up* remove 20 and
    slightly raise your multipliers, so later gains grow.
 5. **Earn money:** in **Quests**, the *Ad hoc job* ($20) needs 30 happiness and motivation and
@@ -17,8 +17,7 @@
 7. **Win:** reach 100 Happiness, 100 Motivation and 0 Fatigue, then press **Win** in Quests.
    If Happiness and Motivation both reach 0 you lose; press **Restart** to start again.
 
-Controls: mouse or touch for everything. **Esc** closes the open notification, then the
-pause menu, then the menu panel. The pause button (top) has **Continue** and **Reset progress**.
+Controls: mouse or touch for everything. **Esc** closes the open notification, then the pause menu. The pause button (top) has **Continue** and **Reset progress**.
 
 ## How to open the project in Unity
 
